@@ -2,12 +2,13 @@
 
 Arkusz kalkulacyjny dla szkoły. Działa w przeglądarce, bez konta i bez internetu: otwórz `dist/CappyCells.html` (jeden plik) albo `index.html`. Po zmianach w kodzie: `node tools/bundle.js`.
 
-**Stan: w budowie, nieopublikowane.** Gotowe: arkusz, wykresy, filtr, tabela przestawna, reguły kolorów, CSV i druk. W planie: XLSX i ODS.
+**Stan: w budowie, nieopublikowane.** Gotowe: arkusz, wykresy, filtr, tabela przestawna, reguły kolorów, pliki XLSX, ODS i CSV, druk. Do sprawdzenia: otwarcie zapisanych plików w prawdziwym Excelu.
 
 - 109 funkcji z polskimi i angielskimi nazwami; przyjmuje też nazwy z LibreOffice, np. `MAKS`.
 - Cztery układy ekranu do wyboru: pasek u góry (domyślny), pasek na dole, karty, klasyczny. Mechanizm (`js/uklady.js`, `css/uklady.css`) jest wspólny dla serii Cappy.
 - „Jak to policzono?” rozpisuje formułę na kolejne działania.
 - „Excel / LibreOffice” pokazuje, gdzie jest to samo polecenie i jak zapisać tę samą formułę w obu programach.
+- Otwiera i zapisuje XLSX i ODS: wartości, formuły, formaty, scalenia, filtr, notatki, listy wyboru, reguły kolorów, a w XLSX także wykresy. Po otwarciu obcego pliku wypisuje, czego nie przeniosła (np. makra, obrazy, nieznane funkcje). Kod: `js/pliki.js`; `js/kapi-office.js` to kopia modułu CappyOffice.
 - Cała obsługa z klawiatury, kolory tekstu poprawiane do kontrastu co najmniej 4,5:1.
 
 ## Testy
@@ -16,8 +17,10 @@ Arkusz kalkulacyjny dla szkoły. Działa w przeglądarce, bez konta i bez intern
     python tools/test_przegladarka.py
     python tools/test_uklady.py
     python tools/porownaj.py
+    node tools/test_pliki.js
+    python tools/porownaj_pliki.py
 
-Ostatni test porównuje 299 formuł z LibreOffice. 11 różnic jest celowych: w tych miejscach CappyCells działa jak Excel (np. rodzaj błędu przy `PIERWIASTEK(-1)`) albo używa polskich znaków w wyniku.
+`porownaj_pliki.py` przepuszcza zapisane pliki przez LibreOffice w obie strony. `porownaj.py` porównuje 299 formuł z LibreOffice. 11 różnic jest celowych: w tych miejscach CappyCells działa jak Excel (np. rodzaj błędu przy `PIERWIASTEK(-1)`) albo używa polskich znaków w wyniku.
 
 ## English
 

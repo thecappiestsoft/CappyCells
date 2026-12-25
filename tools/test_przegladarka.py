@@ -82,6 +82,22 @@ with sync_playwright() as p:
     nowy(); g.fill('#nazwa', 'Próba'); k.press('Enter'); pisz('A1', '123'); cz(900); g.reload(); J('CC.gotowe'); rowne([tr('A1'), g.input_value('#nazwa')], [123, 'Próba'], 'zapis w przeglądarce'); pisz('A2', '4')
     with g.expect_download() as d: k.press('Control+s')
     f = json.loads(pathlib.Path(d.value.path()).read_text(encoding='utf-8')); rowne([d.value.suggested_filename, f['arkusze'][0]['k'][0]], ['Próba.cappycells', [0, 0, 123]], 'plik na dysku'); pisz('A3', '5'); po('nowy'); ok(g.is_visible('dialog'), 'pytanie przed zastąpieniem'); g.click('dialog [data-w="2"]'); rowne(tr('A1'), None, 'nowy arkusz')
+    # XLSX i ODS: zapis z menu, otwarcie z dysku, lista strat, plik nie do otwarcia
+    zamk = "document.querySelector('dialog').open"
+    for r in ('xlsx', 'ods'):
+        nowy(); pisz('A1', 'Kwota', '12,5 zł', '=A2*2'); J("CC.model.a.K[1][0]={v:true,s:{p:1}},CC.model.sk.odbuduj(),0")
+        with g.expect_download() as d: po(r)
+        g.wait_for_selector('dialog li'); ok('PRAWDA' in g.inner_text('dialog'), f'{r}: uwaga przy zapisie'); rowne(J("document.activeElement.textContent"), 'Rozumiem', f'{r}: fokus w oknie'); k.press('Enter'); rowne(J(zamk), False, f'{r}: okno zamknięte')
+        dane = pathlib.Path(d.value.path()).read_bytes(); rowne([dane[:2], d.value.suggested_filename.split('.')[-1]], [b'PK', r], f'{r}: plik')
+        J("CC.model.nowy(),0"); g.keyboard.press('Escape')
+        with g.expect_file_chooser() as fc: po('otworz')
+        fc.value.set_files({'name': f'Budżet.{r}', 'mimeType': '', 'buffer': dane}); cz(150)
+        if J(zamk): g.click('dialog [data-w="2"]')
+        g.wait_for_function("CC.model.nazwa==='Budżet'"); rowne([tr('A1'), tr('A2'), fo('A3'), tr('A3'), tr('B1'), styl('A2').get('f', {}).get('t'), J(zamk)], ['Kwota', 12.5, '=A2*2', 25, True, 'waluta', False], f'{r}: otwarty z powrotem')
+    with g.expect_file_chooser() as fc: po('otworz')
+    fc.value.set_files({'name': 'stary.xls', 'mimeType': '', 'buffer': b'\xd0\xcf\x11\xe0' + bytes(600)}); g.wait_for_function("document.getElementById('kom').textContent.includes('XLS')"); rowne(tr('A1'), 'Kwota', 'nieudane otwarcie niczego nie zmienia')
+    with g.expect_file_chooser() as fc: po('otworz')
+    fc.value.set_files({'name': 'stare.csv', 'mimeType': '', 'buffer': 'Żółw;Ćma'.encode('cp1250')}); g.wait_for_function("CC.model.nazwa==='stare'"); rowne([tr('A1'), tr('B1')], ['Żółw', 'Ćma'], 'CSV w kodowaniu Windows')
     # angielski
     g.click('#jezyk'); przyklad(0); idz('D10'); rowne(g.input_value('#fpole'), '=SUM(D5:D9)', 'angielski'); ok('Insert' in g.inner_text('#slowa'), 'pasek po angielsku'); g.keyboard.press('Control+e'); cz(120); reszta = J("(document.body.innerText.match(/\\S*[ąćęłńóśźż]\\S*/gi)||[])"); ok(all('zł' in x for x in reszta), f'polskie słowa po angielsku: {reszta}'); g.keyboard.press('Control+e'); g.click('#jezyk')
     # szybkość
