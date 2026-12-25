@@ -5,7 +5,7 @@ Arkusz kalkulacyjny dla szkoły. Działa w przeglądarce, bez konta i bez intern
 **Stan: w budowie, nieopublikowane.** Gotowe: arkusz, wykresy, filtr, tabela przestawna, reguły kolorów, CSV i druk. W planie: XLSX i ODS.
 
 - 109 funkcji z polskimi i angielskimi nazwami; przyjmuje też nazwy z LibreOffice, np. `MAKS`.
-- Cztery układy ekranu do wyboru: pasek na dole, pasek u góry, karty, klasyczny. Mechanizm (`js/uklady.js`, `css/uklady.css`) jest wspólny dla serii Cappy.
+- Cztery układy ekranu do wyboru: pasek u góry (domyślny), pasek na dole, karty, klasyczny. Mechanizm (`js/uklady.js`, `css/uklady.css`) jest wspólny dla serii Cappy.
 - „Jak to policzono?” rozpisuje formułę na kolejne działania.
 - „Excel / LibreOffice” pokazuje, gdzie jest to samo polecenie i jak zapisać tę samą formułę w obu programach.
 - Cała obsługa z klawiatury, kolory tekstu poprawiane do kontrastu co najmniej 4,5:1.
