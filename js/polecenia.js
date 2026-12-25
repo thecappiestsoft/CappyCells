@@ -64,7 +64,7 @@
   for (const [i, k] of Object.entries({ rosn: 'Rosnąco|Ascending', mal: 'Malejąco|Descending', skala: 'Kolory|Colours', szukaj: 'Znajdź|Find', czyscf: 'Wyczyść|Clear', reguly: 'Reguła|Rule', biuro: 'Excel i LibreOffice|Excel & LibreOffice' })) D[i].kr = k;
   /* Menu wspólne dla wszystkich układów; '#…' to grupa z dzialy.js, kol = liczba kolumn. */
   P.MENU = [
-    { id: 'plik', n: 'Plik|File', kol: 1, g: [['Arkusz|Spreadsheet', ['nowy', 'otworz', 'zapisz', 'csv', 'drukuj', 'przyklady']], ['Pomoc|Help', ['skroty', 'biuro']]] },
+    { id: 'plik', n: 'Plik|File', kol: 1, g: [['Arkusz|Spreadsheet', ['nowy', 'otworz', 'zapisz', 'csv', 'drukuj', 'przyklady']]] },
     { id: 'edycja', n: 'Edycja|Edit', kol: 2, g: [['Historia|History', ['cofnij', 'ponow']], ['Schowek|Clipboard', ['kopiuj', 'wytnij', 'wklej']], '#wklejs', ['Wypełnij|Fill', ['wdol', 'wprawo', 'serie', 'losowe']], ['Zmień|Change', ['szukaj', 'czyscf', 'malarz']]] },
     { id: 'wstaw', n: 'Wstaw|Insert', kol: 3, g: [['Wiersze i kolumny|Rows and columns', ['wiersz+', 'wierszp+', 'kol+', 'kolp+', 'wiersz-', 'kol-']], ['W komórce|In the cell', ['data', 'czas', 'symbol', 'notatka', 'lista', 'pole']], '#wykresy', ['Arkusz|Sheet', ['ark+', 'ark2', 'przestawna']]] },
     { id: 'wyglad', n: 'Wygląd|Look', kol: 3, g: [['Tekst|Text', ['b', 'i', 'u', 'q', 'zawin']], ['Wyrównanie|Alignment', ['l', 'c', 'r']], '#wielk', '#kolor', '#tlo', '#ramka', '#tabela', ['Komórki|Cells', ['scal']], ['Litery|Letters', ['duze', 'male', 'nazwy']], '#format', ['Miejsca po przecinku|Decimal places', ['d1', 'd0']]] },
