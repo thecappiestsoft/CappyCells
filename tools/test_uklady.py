@@ -46,6 +46,9 @@ with sync_playwright() as p:
     elif u == 'b': g.set_viewport_size({'width': 1000, 'height': 700}); cz(150); ok(all(J(WID)), 'okno 1000'); zr('1000'); g.set_viewport_size({'width': 500, 'height': 700}); cz(150); ok(all(J(WID)) and J("document.getElementById('fpasek').parentNode.id") == 'app', 'zwężenie okna')
     if u == 'a':
         for sz in (1100, 794, 620): g.set_viewport_size({'width': sz, 'height': 674}); cz(150); rowne([all(J(WID)), J("document.documentElement.dataset.uk"), J("(e=>e.scrollWidth<=e.clientWidth)(document.getElementById('pas'))"), J("(e=>e.scrollWidth<=e.clientWidth)(document.getElementById('gora'))"), J("(e=>e.scrollWidth<=e.clientWidth)(document.getElementById('arkusze'))")], [True, 'a', True, True, True], f'okno {sz}'); zr(sz)
+        OB = "[...document.querySelectorAll('#gora *,#pop *,#pas *')].filter(e=>{const s=getComputedStyle(e);return s.outlineStyle!=='none'&&parseFloat(s.outlineWidth)>1&&!e.matches('.barwy *,.tabele *')}).map(e=>e.textContent)"
+        g.set_viewport_size({'width': 1366, 'height': 768}); cz(150); g.click('#slowa [data-m=plik]'); cz(); a = J(OB); g.click('#slowa [data-m=plik]'); cz(); g.hover('#slowa [data-m=edycja]'); rowne([a, J(OB), g.is_visible('#pop'), J("document.activeElement.id")], [[], [], False, 'ed'], 'mysz: bez obwódek, powrót do arkusza')
+        k.press('F6'); cz(); rowne(J(OB), ['Plik'], 'klawiatura: obwódka na Plik'); k.press('Enter'); cz(); k.press('Escape'); cz(); rowne(J(OB), ['Plik'], 'klawiatura: Escape wraca na Plik'); k.press('Escape')
         for sz, wy in ((1366, 768), (794, 674), (620, 760)):
             g.set_viewport_size({'width': sz, 'height': wy}); cz(150)
             for x in ('plik', 'edycja', 'wstaw', 'wyglad', 'dane', 'formuly', 'widok'):

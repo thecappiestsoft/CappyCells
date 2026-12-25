@@ -4,6 +4,7 @@
 /* Krągłości */
 .p,.bt,#slowa button,#karty button,#nazwa,#lupa select{border-radius:16px}.polec,#fpasek input{border-radius:16px}#pop,dialog{border-radius:18px}.li{border-radius:12px}#kon{border-radius:17px}[data-uk=e] #pas .gr{border-radius:16px}
 #pas u{width:5px;height:5px;border-radius:50%;background:var(--woda2)}.nagl .on{border-radius:12px}
+#slowa,#karty div{gap:4px}#slowa button:focus-visible,#karty button:focus-visible,#pas .bt:focus-visible,#gora .p:focus-visible,.li:focus-visible{outline-offset:-3px}[data-mysz] :is(#gora,#pas,#pop,#dol,#fpasek) :is(button,a,select):focus-visible{outline:none}[data-mysz] .li:focus-visible:not(:hover,[aria-pressed=true]){background:none}
 /* Wyspy */
 #app{background:var(--tlo)}#gora,#srodek,html:not([data-uk=b]) :is(#pas,#fpasek),html[data-waski] :is(#pas,#fpasek){margin:5px 10px 0;border:1px solid var(--rab);border-radius:18px}#srodek{overflow:hidden}html[data-uk=e]:not([data-waski]) #pas{border-color:transparent;background:none;padding:0}html[data-waski] :is(#gora,#srodek,#pas,#fpasek){margin:4px 6px 0}
 /* Woda: fala ma własne miejsce, więc nie zasłania danych. */
