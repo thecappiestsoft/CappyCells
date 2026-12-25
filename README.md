@@ -2,7 +2,7 @@
 
 Arkusz kalkulacyjny dla szkoły. Działa w przeglądarce, bez konta i bez internetu: otwórz `dist/CappyCells.html` (jeden plik) albo `index.html`. Po zmianach w kodzie: `node tools/bundle.js`.
 
-**Stan: w budowie, nieopublikowane.** Gotowe: arkusz, wykresy, filtr, tabela przestawna, reguły kolorów, pliki XLSX, ODS i CSV, druk. Do sprawdzenia: otwarcie zapisanych plików w prawdziwym Excelu.
+**Stan: w budowie, nieopublikowane.** Gotowe: arkusz, wykresy, filtr, tabela przestawna, reguły kolorów, pliki XLSX, ODS i CSV, druk. Zapisane pliki sprawdzone w LibreOffice i niezależnym czytnikiem, nie w prawdziwym Excelu.
 
 - 109 funkcji z polskimi i angielskimi nazwami; przyjmuje też nazwy z LibreOffice, np. `MAKS`.
 - Cztery układy ekranu do wyboru: pasek u góry (domyślny), pasek na dole, karty, klasyczny. Mechanizm (`js/uklady.js`, `css/uklady.css`) jest wspólny dla serii Cappy.
@@ -19,6 +19,7 @@ Arkusz kalkulacyjny dla szkoły. Działa w przeglądarce, bez konta i bez intern
     python tools/porownaj.py
     node tools/test_pliki.js
     python tools/porownaj_pliki.py
+    python tools/budowa_xlsx.py
 
 `porownaj_pliki.py` przepuszcza zapisane pliki przez LibreOffice w obie strony. `porownaj.py` porównuje 299 formuł z LibreOffice. 11 różnic jest celowych: w tych miejscach CappyCells działa jak Excel (np. rodzaj błędu przy `PIERWIASTEK(-1)`) albo używa polskich znaków w wyniku.
 
