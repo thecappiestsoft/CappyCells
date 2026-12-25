@@ -5,48 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CappyCells – arkusz kalkulacyjny</title>
 <meta name="description" content="Darmowy arkusz kalkulacyjny dla szkoły: polskie nazwy funkcji, wyjaśnienie wyniku krok po kroku i podpowiedzi, jak zrobić to samo w Excelu i LibreOffice. W przeglądarce, offline, bez konta.">
-<meta name="theme-color" content="#166534">
+<meta name="theme-color" content="#9a3412">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/cappycells.css">
 </head>
 <body>
 <div id="app">
   <header id="gora">
-    <img src="icon.svg" alt="" width="34" height="34">
+    <img src="icon.svg" alt="" width="36" height="36">
     <h1 class="sr">CappyCells</h1>
     <input id="nazwa" type="text" maxlength="100" autocomplete="off" spellcheck="false">
     <span id="stan"></span>
+    <span class="odstep"></span>
     <button id="polec" type="button" class="polec"></button>
     <span class="odstep"></span>
+    <button id="p-cofnij" type="button" class="p"></button>
+    <button id="p-ponow" type="button" class="p"></button>
     <button id="pomoc" type="button" class="p"></button>
     <button id="motyw" type="button" class="p"></button>
     <button id="jezyk" type="button" class="p txt"></button>
   </header>
-  <div id="pasek" role="toolbar"></div>
-  <div id="fpasek">
-    <input id="adres" type="text" autocomplete="off" spellcheck="false">
-    <button id="fx" type="button" class="p"><i>fx</i></button>
-    <input id="fpole" type="text" autocomplete="off" spellcheck="false" aria-describedby="fopis">
-    <p id="fopis"></p>
-  </div>
-  <main id="srodek">
-    <div id="siatka" tabindex="-1">
-      <div id="wys"><div id="pod">
-        <div class="pan" id="pG"></div><div class="pan" id="pL"></div><div class="pan" id="pD"></div><div class="pan" id="pR"></div>
-        <div class="nagl" id="nK"></div><div class="nagl" id="nW"></div><button id="rog" type="button" tabindex="-1"></button>
-        <textarea id="ed" rows="1" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="edopis"></textarea>
-      </div></div>
+  <div id="cialo">
+    <nav id="szyna"></nav>
+    <section id="dzial" hidden></section>
+    <div id="prawa">
+      <div id="fpasek">
+        <input id="adres" type="text" autocomplete="off" spellcheck="false">
+        <button id="fx" type="button" class="p"><i>fx</i></button>
+        <input id="fpole" type="text" autocomplete="off" spellcheck="false" aria-describedby="fopis">
+        <button id="p-krok" type="button" class="p txt"></button>
+        <button id="p-biuro" type="button" class="p txt"></button>
+        <p id="fopis"></p>
+      </div>
+      <main id="srodek">
+        <div id="siatka" tabindex="-1">
+          <div id="wys"><div id="pod">
+            <div class="pan" id="pG"></div><div class="pan" id="pL"></div><div class="pan" id="pD"></div><div class="pan" id="pR"></div>
+            <div class="nagl" id="nK"></div><div class="nagl" id="nW"></div><button id="rog" type="button" tabindex="-1"></button>
+            <textarea id="ed" rows="1" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="edopis"></textarea>
+            <div id="wykresy"></div>
+          </div></div>
+        </div>
+        <aside id="panel" hidden></aside>
+      </main>
+      <footer id="dol">
+        <div id="arkusze" role="tablist"></div>
+        <button id="nowyark" type="button" class="p">+</button>
+        <span class="odstep"></span>
+        <span id="podsum"></span>
+        <label id="lupa"><span class="sr"></span><select></select></label>
+      </footer>
     </div>
-    <aside id="panel" hidden></aside>
-  </main>
-  <footer id="dol">
-    <div id="arkusze" role="tablist"></div>
-    <button id="nowyark" type="button" class="p">+</button>
-    <span class="odstep"></span>
-    <span id="podsum"></span>
-    <label id="lupa"><span class="sr"></span><select></select></label>
-  </footer>
+  </div>
 </div>
+<div id="chmurka" role="toolbar" hidden></div>
+<div id="druk"></div>
 <ul id="lista" role="listbox" hidden></ul>
 <div id="hint" hidden></div>
 <div id="menu" role="menu" hidden></div>
@@ -57,10 +70,13 @@
 <script src="js/silnik.js"></script>
 <script src="js/funkcje.js"></script>
 <script src="js/model.js"></script>
+<script src="js/dane.js"></script>
 <script src="js/krok.js"></script>
 <script src="js/polecenia.js"></script>
+<script src="js/wykres.js"></script>
 <script src="js/siatka.js"></script>
 <script src="js/przyklady.js"></script>
+<script src="js/dzialy.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

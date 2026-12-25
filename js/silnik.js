@@ -161,7 +161,7 @@
   /* ---------- skoroszyt ---------- */
   /* Arkusz trzyma kolumny: K[c][r] – komórka { v } albo { f } i ewentualny styl s; V[c][r] – wynik. */
   let nrArk = 0;
-  class Arkusz { constructor(nazwa) { this.id = ++nrArk; this.nazwa = nazwa; this.szer = {}; this.mroz = { r: 0, c: 0 }; this.K = Array.from({ length: MAXC }, () => []); this.czysc(); } czysc() { this.V = Array.from({ length: MAXC }, () => []); this.F = Array.from({ length: MAXC }, () => []); this.poj = new Map(); this.zak = new Map(); this.kub = Array.from({ length: MAXC }, () => new Set()); this.brud = new Int32Array(MAXC); } }
+  class Arkusz { constructor(nazwa) { this.id = ++nrArk; this.nazwa = nazwa; this.szer = {}; this.mroz = { r: 0, c: 0 }; this.wys = {}; this.reg = []; this.filtr = null; this.wyk = []; this.scal = []; this.ukr = { r: {}, c: {} }; this.kolor = ''; this.siatka = true; this.K = Array.from({ length: MAXC }, () => []); this.czysc(); } czysc() { this.V = Array.from({ length: MAXC }, () => []); this.F = Array.from({ length: MAXC }, () => []); this.poj = new Map(); this.zak = new Map(); this.kub = Array.from({ length: MAXC }, () => new Set()); this.brud = new Int32Array(MAXC); } }
   class Skoroszyt {
     constructor() { this.ark = []; this.lotne = new Set(); this.teraz = null; this.licznik = 0; }
     dodaj(nazwa, gdzie = this.ark.length) { const a = new Arkusz(nazwa); this.ark.splice(gdzie, 0, a); return a; }
