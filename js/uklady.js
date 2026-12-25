@@ -6,7 +6,7 @@
   'use strict';
   const CC = G.CC, t = CC.t, esc = CC.esc, $ = i => document.getElementById(i), html = document.documentElement;
   CC.uklady = o => {
-    const P = o.P, L = P.L, pasE = $('pas'), popE = $('pop'), glowny = $(o.glowny); let uk = 'a', karta = P.WSTAZKA[0].id, pop = null, ostM = P.MENU[Math.min(3, P.MENU.length - 1)].id, konKl = ''; const waski = () => innerWidth < 900, ul = () => waski() ? 'b' : uk;
+    const P = o.P, L = P.L, pasE = $('pas'), popE = $('pop'), glowny = $(o.glowny); let uk = 'a', karta = P.WSTAZKA[0].id, pop = null, ostM = P.MENU[Math.min(3, P.MENU.length - 1)].id, konKl = ''; const waski = () => innerWidth < 780, ul = () => waski() ? 'b' : uk;
     const h3 = s => `<h3>${esc(L(s))}</h3>`, wiersz = (atr, ic, n, za = '') => `<button type="button" class="li" ${atr}>${ic}<span>${n}</span>${za}</button>`, poz = id => { const d = P.D[id]; return wiersz(`data-p="${id}"`, P.ico(d.ic), esc(L(d.n)), d.kl ? `<kbd>${d.kl}</kbd>` : ''); };
     /* Pierwszy znak: # otwiera listę, inne według SPEC. Ostatni: „:” z podpisem, „!” duży. */
     const guz = k => {
