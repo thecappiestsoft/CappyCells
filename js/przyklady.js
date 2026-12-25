@@ -4,7 +4,7 @@
   const CC = G.CC, t = CC.t, S = CC.silnik, Z = { t: 'waluta', d: 2 };
   /* Układa wiersze [wartość lub '=formuła', nr stylu] w plik projektu. */
   const plik = (nazwa, W, style, szer, mroz) => JSON.stringify({ rodzaj: 'CappyCells', wersja: 1, nazwa, style, arkusze: [{ nazwa: t('Arkusz1', 'Sheet1'), szer, mroz: mroz || { r: 0, c: 0 }, k: W.flatMap((w, r) => (w || []).map((q, c) => { if (q === null || q === undefined) return null; const [v, s] = Array.isArray(q) ? q : [q]; return [r, c, typeof v === 'string' && v[0] === '=' ? { f: v } : v, s]; }).filter(Boolean)) }] });
-  const TY = { b: 1, k: '#9a3412' }, NA = { b: 1, t: '#9a3412', w: 'c' }, SU = { b: 1, t: '#ffedd5', o: 1, f: Z };
+  const TY = { b: 1, k: '#166534' }, NA = { b: 1, t: '#166534', w: 'c' }, SU = { b: 1, t: '#dcfce7', o: 1, f: Z };
   CC.przyklady = [
     { n: 'Budżet wycieczki|School trip budget', o: 'Mnożenie, suma i koszt na osobę|Multiplying, sums and cost per person', f: () => plik(t('Budżet wycieczki', 'School trip budget'), [
       [[t('Budżet wycieczki klasy 7a', 'Class 7a trip budget'), 0]], [t('Liczba uczniów', 'Number of pupils'), [24, 4]], [], [t('Wydatek', 'Item'), t('Cena', 'Price'), t('Ile', 'How many'), t('Razem', 'Total')].map(x => [x, 1]),
@@ -15,7 +15,7 @@
       [t('Uczeń', 'Pupil'), t('Sprawdzian', 'Test'), t('Kartkówka', 'Quiz'), t('Praca domowa', 'Homework'), t('Średnia', 'Average'), t('Wynik', 'Result')].map(x => [x, 1]), [[t('Waga', 'Weight'), 2], [3, 2], [2, 2], [1, 2], ['', 2], ['', 2]],
       ...[['Ala', 5, 4, 5], ['Bartek', 3, 2, 4], ['Celina', 4, 5, 6], ['Daniel', 2, 1, 2], ['Ewa', 6, 5, 5], ['Łukasz', 3, 4, 3]].map((w, i) => [...w, [`=SUMPRODUCT($B$2:$D$2,B${i + 3}:D${i + 3})/SUM($B$2:$D$2)`, 3], [`=IF(E${i + 3}>=4.75,"${t('wyróżnienie', 'distinction')}",IF(E${i + 3}<2,"${t('do poprawy', 'needs work')}","${t('zaliczone', 'passed')}"))`, 4]]),
       [[t('Średnia klasy', 'Class average'), 5], ...['B', 'C', 'D', 'E'].map(k => [`=AVERAGE(${k}3:${k}8)`, 5]), ['', 5]]
-    ], [TY, NA, { i: 1, t: '#e5e7eb' }, { f: { t: 'liczba', d: 2 } }, { w: 'c' }, { b: 1, t: '#ffedd5', o: 1, f: { t: 'liczba', d: 2 } }], { 0: 130, 1: 105, 2: 105, 3: 125, 5: 120 }, { r: 2, c: 1 }) },
+    ], [TY, NA, { i: 1, t: '#e5e7eb' }, { f: { t: 'liczba', d: 2 } }, { w: 'c' }, { b: 1, t: '#dcfce7', o: 1, f: { t: 'liczba', d: 2 } }], { 0: 130, 1: 105, 2: 105, 3: 125, 5: 120 }, { r: 2, c: 1 }) },
     { n: 'Tabliczka mnożenia|Multiplication table', o: 'Jedna formuła skopiowana 100 razy: znak $|One formula copied 100 times: the $ sign', f: () => plik(t('Tabliczka mnożenia', 'Multiplication table'), [[['×', 1], ...Array.from({ length: 10 }, (_, i) => [i + 1, 1])], ...Array.from({ length: 10 }, (_, r) => [[r + 1, 1], ...Array.from({ length: 10 }, (_, c) => [`=$A${r + 2}*${S.nazwaKol(c + 1)}$1`, r === c ? 2 : 0])])], [{ w: 'c', o: 15 }, { ...NA, o: 15 }, { w: 'c', o: 15, b: 1, t: '#fef9c3' }], Object.fromEntries(Array.from({ length: 11 }, (_, i) => [i, 56]))) }
   ];
 })(typeof globalThis !== 'undefined' ? globalThis : window);

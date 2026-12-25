@@ -4,7 +4,7 @@
   const CC = G.CC, S = CC.silnik, M = CC.model, { MAXR, MAXC } = S, $ = i => document.getElementById(i), U = CC.siat = { ak: { r: 0, c: 0 }, kon: { r: 0, c: 0 }, lupa: 1, odw: [], kop: null, podgl: null, wyr: [], formuly: false };
   const SZER = U.SZER = 104, H0 = U.H0 = 28, FONT = '"Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans",Arial,sans-serif', esc = CC.esc = s => String(s).replace(/[&<>"']/g, z => `&#${z.charCodeAt(0)};`);
   let X = [0], Y = new Int32Array(MAXR + 1), klY = '', HN = 30, HW = 52, mr = 0, mc = 0, cw = 0, ch = 0, plan = 0, sia, pod, wys; const ctx = document.createElement('canvas').getContext('2d');
-  U.ciemny = () => document.documentElement.dataset.motyw === 'ciemny'; U.TLO = () => U.ciemny() ? '#241d18' : '#ffffff';
+  U.ciemny = () => document.documentElement.dataset.motyw === 'ciemny'; U.TLO = () => U.ciemny() ? '#1d2520' : '#ffffff';
   U.zaz = () => M.zeScalonymi(M.a, M.zakres(U.ak.r, U.ak.c, U.kon.r, U.kon.c)); U.ukrW = r => { const u = M.ukryte(M.a); return !!u && !!u[r]; }; U.ukrK = c => !!M.a.ukr.c[c];
 
   /* ---------- tekst: miara i łamanie ---------- */
@@ -20,27 +20,27 @@
   const uklad = () => {
     const z = U.lupa; licz(); HN = Math.round(30 * z); HW = Math.round(54 * z); X = [0]; for (let c = 0; c < MAXC; c++) X.push(X[c] + Math.round((U.podgl && U.podgl.c === c ? U.podgl.w : szerZ(M.a, c)) * z));
     cw = sia.clientWidth; ch = sia.clientHeight; ({ r: mr, c: mc } = M.a.mroz); if (X[mc] > (cw - HW) * .7) mc = 0; if (Y[mr] > (ch - HN) * .7) mr = 0;
-    wys.style.width = HW + X[MAXC] + 'px'; wys.style.height = HN + Y[MAXR] + 'px'; pod.style.width = cw + 'px'; pod.style.height = ch + 'px'; pod.style.setProperty('--z', z);
+    wys.style.width = HW + X[MAXC] + 'px'; wys.style.height = HN + Y[MAXR] + (U.dolny || 0) + 'px'; pod.style.width = cw + 'px'; pod.style.height = ch + 'px'; pod.style.setProperty('--z', z);
   };
   const szuk = (T, v, n) => { let a = 0, b = n - 1; while (a < b) { const s = (a + b + 1) >> 1; if (T[s] <= v) a = s; else b = s - 1; } return a; }, kolX = x => szuk(X, x, MAXC), wieY = y => szuk(Y, y, MAXR), SX = () => sia.scrollLeft, SY = () => sia.scrollTop;
   /* Położenie zakresu na ekranie (w układzie #pod). */
   U.miejsce = z => { const x = c => HW + X[c] - (c >= mc ? SX() : 0), y = r => HN + Y[r] - (r >= mr ? SY() : 0), l = x(z.c0), g = y(z.r0); return { l, g, w: X[z.c1 + 1] - X[z.c0], h: Y[z.r1 + 1] - Y[z.r0], widac: (z.c0 < mc || l >= HW + X[mc] - 1) && (z.r0 < mr || g >= HN + Y[mr] - 1) && l < cw && g < ch }; };
   U.trafienie = (cx, cy) => { const b = pod.getBoundingClientRect(), x = cx - b.left, y = cy - b.top, wx = Math.max(0, x - HW), wy = Math.max(0, y - HN), tx = wx < X[mc] ? wx : wx + SX(), ty = wy < Y[mr] ? wy : wy + SY(), c = kolX(tx), r = wieY(ty), sc = M.scalone(M.a, r, c); return { typ: x < HW && y < HN ? 'rog' : y < HN ? 'kol' : x < HW ? 'w' : 'k', r, c, x, y, zPrawej: (sc ? X[sc.c1 + 1] : X[c + 1]) - tx, zLewej: tx - (sc ? X[sc.c0] : X[c]) }; };
   U.przewin = (dx, dy) => { sia.scrollLeft += dx; sia.scrollTop += dy; }; U.brzeg = (x, y) => [x < HW + X[mc] + 8 && U.kon.c >= mc ? -1 : x > cw - 12 ? 1 : 0, y < HN + Y[mr] + 6 && U.kon.r >= mr ? -1 : y > ch - 12 ? 1 : 0];
-  U.pokaz = (r, c) => { uklad(); if (c >= mc) { const w = cw - HW - X[mc], l = X[c] - X[mc]; if (l < SX()) sia.scrollLeft = l; else if (X[c + 1] - X[mc] > SX() + w) sia.scrollLeft = Math.min(l, X[c + 1] - X[mc] - w); } if (r >= mr) { const h = ch - HN - Y[mr], g = Y[r] - Y[mr]; if (g < SY()) sia.scrollTop = g; else if (Y[r + 1] - Y[mr] > SY() + h) sia.scrollTop = Math.min(g, Y[r + 1] - Y[mr] - h); } };
+  U.pokaz = (r, c) => { uklad(); if (c >= mc) { const w = cw - HW - X[mc], l = X[c] - X[mc]; if (l < SX()) sia.scrollLeft = l; else if (X[c + 1] - X[mc] > SX() + w) sia.scrollLeft = Math.min(l, X[c + 1] - X[mc] - w); } if (r >= mr) { const h = Math.max(ch - HN - Y[mr] - (U.dolny || 0), 40), g = Y[r] - Y[mr]; if (g < SY()) sia.scrollTop = g; else if (Y[r + 1] - Y[mr] > SY() + h) sia.scrollTop = Math.min(g, Y[r + 1] - Y[mr] - h); } };
   U.strona = () => Math.max(1, Math.floor((ch - HN - Y[mr]) / (H0 * U.lupa)) - 1); U.widoczny = () => ({ x: SX() / U.lupa, y: SY() / U.lupa, w: (cw - HW) / U.lupa, h: (ch - HN) / U.lupa }); U.polZ = z => ({ x: X[z.c1 + 1] / U.lupa, y: Y[z.r0] / U.lupa, d: Y[z.r1 + 1] / U.lupa });
 
   /* ---------- czytelne kolory ---------- */
   const lum = h => { const [r, g, b] = [1, 3, 5].map(i => { const v = parseInt(h.substr(i, 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; }, kontrast = CC.kontrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }, pam = new Map();
   /* Kolor tekstu na danym tle; gdy kontrast jest za mały, rozjaśnia go albo przyciemnia. */
-  const czytelny = U.czytelny = (k, tlo) => { const kl = k + tlo; if (pam.has(kl)) return pam.get(kl); let w = k; if (!k) w = kontrast('#2b2118', tlo) >= kontrast('#ffffff', tlo) ? '#2b2118' : '#ffffff'; else { const cel = lum(tlo) > .18 ? 0 : 255; for (let i = 1; i <= 20 && kontrast(w, tlo) < 5.8; i++) w = '#' + [1, 3, 5].map(j => { const v = parseInt(k.substr(j, 2), 16); return Math.round(v + (cel - v) * i / 20).toString(16).padStart(2, '0'); }).join(''); } pam.set(kl, w); return w; };
+  const czytelny = U.czytelny = (k, tlo) => { const kl = k + tlo; if (pam.has(kl)) return pam.get(kl); let w = k; if (!k) w = kontrast('#1b2620', tlo) >= kontrast('#ffffff', tlo) ? '#1b2620' : '#ffffff'; else { const cel = lum(tlo) > .18 ? 0 : 255; for (let i = 1; i <= 20 && kontrast(w, tlo) < 5.8; i++) w = '#' + [1, 3, 5].map(j => { const v = parseInt(k.substr(j, 2), 16); return Math.round(v + (cel - v) * i / 20).toString(16).padStart(2, '0'); }).join(''); } pam.set(kl, w); return w; };
   /* Liczba w wąskiej kolumnie: najpierw mniej cyfr po przecinku, potem ####. */
   const zmiesc = (v, st, w) => { const s = S.formatuj(v, st && st.f); if (typeof v !== 'number' || mierz(s, st) <= w) return s; if (!(st && st.f)) for (let d = 8; d >= 0; d--) { const n = Number(v.toFixed(d)); if (!n && v) break; const q = S.formatuj(n); if (mierz(q, st) <= w) return q; } return '#'.repeat(Math.max(1, Math.floor(w / mierz('#', st)))); };
   U.dopasuj = c => { let w = 0; M.a.K[c].forEach((k, r) => { if (!k || M.scalone(M.a, r, c)) return; w = Math.max(w, mierz(tresc(M.a, r, c), k.s, 1) + (k.s && k.s.l ? 20 : 0)); }); return w ? w + 16 : SZER; };
 
   /* ---------- rysowanie ---------- */
   const czesc = (el, r0, r1, c0, c1, ox, oy, l, g, w, h) => {
-    if (w <= 0 || h <= 0) { el.style.display = 'none'; return; } el.style.cssText = `left:${l}px;top:${g}px;width:${w}px;height:${h}px`; const a = M.a, z = U.lupa, TB = U.TLO(), kr = U.ciemny() ? '#f6ede4' : '#2b2118', o = [], Fz = a.filtr && a.filtr.z;
+    if (w <= 0 || h <= 0) { el.style.display = 'none'; return; } el.style.cssText = `left:${l}px;top:${g}px;width:${w}px;height:${h}px`; const a = M.a, z = U.lupa, TB = U.TLO(), kr = U.ciemny() ? '#e9f2ec' : '#1b2620', o = [], Fz = a.filtr && a.filtr.z;
     if (a.siatka) { for (let r = r0; r <= r1; r++) o.push(`<div class="lw" style="top:${Y[r + 1] - 1 - oy}px"></div>`); for (let c = c0; c <= c1; c++) o.push(`<div class="lk" style="left:${X[c + 1] - 1 - ox}px"></div>`); }
     const pusta = (r, c) => { const k = a.K[c][r]; return (!k || !k.f && k.v === undefined) && !M.scalone(a, r, c); };
     const rys = (r, c, sc) => {
