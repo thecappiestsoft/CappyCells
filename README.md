@@ -1,8 +1,8 @@
 # CappyCells
 
-Arkusz kalkulacyjny dla szkoły. Działa w przeglądarce, bez konta i bez internetu: otwórz `index.html`.
+Arkusz kalkulacyjny dla szkoły. Działa w przeglądarce, bez konta i bez internetu: otwórz `dist/CappyCells.html` (jeden plik) albo `index.html`. Po zmianach w kodzie: `node tools/bundle.js`.
 
-**Stan: w budowie, nieopublikowane.** Gotowe: silnik i siatka (etapy 1 i 2). W planie: XLSX, ODS, CSV i PDF, wykresy, wersja w jednym pliku.
+**Stan: w budowie, nieopublikowane.** Gotowe: silnik i siatka (etapy 1 i 2). W planie: XLSX, ODS, CSV i PDF, wykresy.
 
 - 109 funkcji z polskimi i angielskimi nazwami; przyjmuje też nazwy z LibreOffice, np. `MAKS`.
 - „Jak to policzono?” rozpisuje formułę na kolejne działania.
