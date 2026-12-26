@@ -1,5 +1,7 @@
 # CappyCells
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyCells na CappySoft.pl](https://cappysoft.pl/2026/12/26/cappycells/)
+
 Arkusz kalkulacyjny dla szkoły. Działa w przeglądarce, bez konta i bez internetu: otwórz `dist/CappyCells.html` (jeden plik) albo `index.html`. Po zmianach w kodzie: `node tools/bundle.js`.
 
 **Aplikacja:** https://app.cappysoft.pl/CappyCells/ · **Cały zbiór:** https://app.cappysoft.pl/CappyOffice/
