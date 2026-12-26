@@ -2,7 +2,9 @@
 
 Arkusz kalkulacyjny dla szkoły. Działa w przeglądarce, bez konta i bez internetu: otwórz `dist/CappyCells.html` (jeden plik) albo `index.html`. Po zmianach w kodzie: `node tools/bundle.js`.
 
-**Stan: w budowie, nieopublikowane.** Gotowe: arkusz, wykresy, filtr, tabela przestawna, reguły kolorów, pliki XLSX, ODS i CSV, druk. Zapisane pliki sprawdzone w LibreOffice i niezależnym czytnikiem, nie w prawdziwym Excelu.
+**Aplikacja:** https://app.cappysoft.pl/CappyCells/ · **Cały zbiór:** https://app.cappysoft.pl/CappyOffice/
+
+Zawiera: arkusz, wykresy, filtr, tabela przestawna, reguły kolorów, pliki XLSX, ODS i CSV, druk. Zapisane pliki sprawdzone w LibreOffice i niezależnym czytnikiem, nie w prawdziwym Excelu.
 
 - 109 funkcji z polskimi i angielskimi nazwami; przyjmuje też nazwy z LibreOffice, np. `MAKS`.
 - Cztery układy ekranu do wyboru: pasek u góry (domyślny), pasek na dole, karty, klasyczny. Mechanizm (`js/uklady.js`, `css/uklady.css`) jest wspólny dla serii Cappy.
@@ -25,6 +27,6 @@ Arkusz kalkulacyjny dla szkoły. Działa w przeglądarce, bez konta i bez intern
 
 ## English
 
-A spreadsheet for schools that runs in the browser, offline and without an account. Work in progress, not published yet.
+A spreadsheet for schools that runs in the browser, offline and without an account. Reads and writes XLSX and ODS; files were checked in LibreOffice, not in real Excel.
 
 Licencja MIT, © 2026 CappySoft.pl
